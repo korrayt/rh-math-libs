@@ -1,0 +1,28 @@
+name: Lean 4 CI (RHLibs)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: lake exe mathlib/cache get
+
+      - name: Build RHLibs
+        run: lake build
+
+      - name: Verify axioms (VerifyAll.lean)
+        run: lake env lean VerifyAll.lean

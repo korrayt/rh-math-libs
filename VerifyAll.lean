@@ -3,6 +3,9 @@ import RHLibs.PadicHodge.PeriodRings
 import RHLibs.PadicHodge.Kisin
 import RHLibs.Shimura.ComplexTheta
 import RHLibs.SiegelWeil.AdelicBase
+import RHLibs.GLn.SchurModule
+import RHLibs.ClassField.GaloisCohomology
+import RHLibs.DiscreteSeries.Haar
 
 -- Module #1: Prime Number Theorem in APs
 #print axioms RHLibs.Analytic.entireL_ne_zero
@@ -27,3 +30,12 @@ import RHLibs.SiegelWeil.AdelicBase
 
 -- Module #5: Siegel-Weil Adelic Base & Principal Ideles
 #print axioms New.integrable_prod_inv_one_add_log_sq
+
+-- Module #6: GL(n) Schur Modules
+#print axioms New.continuous_schur
+
+-- Module #7: Galois Cohomology & Tate Index Formula
+#print axioms New.Tate.index_formula
+
+-- Module #8: Discrete Series Haar Measure & Gram Polar Coordinates
+#print axioms New.IsGramSection.lintegral_eq
