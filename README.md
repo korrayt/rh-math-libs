@@ -11,12 +11,21 @@ Completely decoupled from `Lib.Speed`, `Lib.General.NumberTheory.ImaginaryQuadra
 - `RHLibs/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean`: Classical 3-4-1 zero-free region `Re s ≥ 1 - l⁻²⁵`, `|s| ≤ e^l` and logarithmic derivative bound `‖logDeriv (entireL χ) s‖ ≤ 2 l²⁵`.
 - `RHLibs/Analytic/PrimeNumberTheorem/Tauberian.lean`: Power-of-log Tauberian theorem (`R(v) = O(v⁻ᴮ)`) via Gamma density & Cauchy estimates.
 
+## Module #2: $p$-adic Hodge Period Rings & Profinite Galois Cocycles (`RHLibs.PadicHodge.PeriodRings`)
+
+Self-contained extraction (12 files, ~5.8k lines) depending **only** on `Mathlib` and `TauCeti`:
+
+- `RHLibs/PadicHodge/PeriodRings/AxTheorem.lean`: Ax's theorem (`ax_mem_closure_fixedField`).
+- `RHLibs/PadicHodge/PeriodRings/Ainf.lean`: Fontaine's period ring $A_{\mathrm{inf}}$ and $(p, \xi)$-adic completeness (`Ainf.isAdicComplete_span_pair`).
+- `RHLibs/PadicHodge/PeriodRings/CrystallineRings.lean`: Crystalline period rings $A_{\max}$, $B^+$, $B_{\max}$ (`exists_Ainf_eq_of_contraction`).
+- `RHLibs/PadicHodge/PeriodRings/DeRhamPeriods.lean`: $B_{\mathrm{dR}}$ and Fontaine's fundamental exact sequence (`Bmax.fundamental_sequence_surjective`).
+- Plus shared foundations: `RHLibs/ClassField/GaloisCohomology/ContinuousCocycles.lean`, `RHLibs/ClassField/Places/*`, and `RHLibs/General/*`.
+
 ## Upcoming Modules (Roadmap)
 
-2. **Siegel–Weil & Rallis Inner Product Formulas** (`src/Lib/SiegelWeil`, 24 files / 13.7k lines)
-3. **p-adic Hodge Theory & Kisin Modules** (`src/Lib/PadicHodge`, 24 files / 15.6k lines)
-4. **Artin Reciprocity / Class Field Theory** (`src/Lib/ClassField`, 47 files / 23.1k lines)
-5. **Shimura Varieties** (`src/Lib/Shimura`, 43 files / 29.8k lines)
+3. **Kisin Modules** (`src/Lib/PadicHodge/Kisin/*`)
+4. **Shimura Complex Theta & Frobenius Dimension Formula** (`src/Lib/Shimura/ComplexTheta/*`)
+5. **Siegel–Weil & Rallis Inner Product Formulas** (layered extraction starting from `Lib/Adelic` + `PrincipalIdeles`)
 
 ## Attribution & License
 
