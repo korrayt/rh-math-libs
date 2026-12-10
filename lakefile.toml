@@ -1,0 +1,23 @@
+name = "RHLibs"
+packagesDir = "../leanprover-communityriemann-hypothesis/.lake/packages"
+defaultTargets = ["RHLibs"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+maxHeartbeats = 200000
+
+# Reuse the prebuilt Mathlib & TauCeti packages from E:\leanprover-communityriemann-hypothesis
+[[require]]
+name = "mathlib"
+path = "../leanprover-communityriemann-hypothesis/.lake/packages/mathlib"
+
+[[require]]
+name = "TauCeti"
+path = "../leanprover-communityriemann-hypothesis/.lake/packages/TauCeti"
+
+[[lean_lib]]
+name = "RHLibs"
+globs = ["RHLibs.+"]
