@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build-and-verify:
@@ -24,5 +25,5 @@ jobs:
       - name: Build RHLibs
         run: lake build
 
-      - name: Verify axioms (VerifyAll.lean)
-        run: lake env lean VerifyAll.lean
+      - name: Strict Axiom Gate (17 declarations, zero sorry)
+        run: python3 scripts/check_axioms.py VerifyAll.lean 17
